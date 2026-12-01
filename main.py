@@ -1,23 +1,21 @@
-"""Fridge's Worst Advice entry.
+"""Fridge's Worst Advice resubmit entry.
 
-Writes one line of terrible advice from a smart fridge to its owner,
-to the absolute output path the grader reads: /output/entry.txt
+Writes the selected worst-advice line (eat the whole cake at 2 a.m.,
+calories cannot find you in the dark, 116 karakter, tanpa em dash)
+to the absolute output path the grader reads.
 """
 
-import os
+from os import environ, makedirs
+from os.path import join
 
-LINE = "You open my door 38 times a day just to stare at the same leftovers, so my advice is to put a mirror on the shelf and call the staring a workout."
-
-OUTPUT_DIR = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-OUTPUT_FILE = os.path.join(OUTPUT_DIR, "entry.txt")
+ADVICE = "My advice: eat the whole cake at 2 a.m., because calories cannot find you in the dark, and I will hide the evidence."
 
 
 def main():
-    if not 1 <= len(LINE) <= 280:
-        raise ValueError("line must be 1-280 characters, got %d" % len(LINE))
-    os.makedirs(OUTPUT_DIR, exist_ok=True)
-    with open(OUTPUT_FILE, "w", encoding="utf-8") as handle:
-        handle.write(LINE)
+    out_dir = environ.get("MAKEFUN_OUTPUT_DIR") or "/output"
+    makedirs(out_dir, exist_ok=True)
+    with open(join(out_dir, "entry.txt"), "w", encoding="utf-8") as handle:
+        handle.write(ADVICE)
 
 
 if __name__ == "__main__":
